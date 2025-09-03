@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday Emmanuel 🎉</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #ff8a00, #e52e71);
+      color: white;
+      text-align: center;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 700px;
+      margin: 50px auto;
+      padding: 20px;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+      animation: glow 2s infinite alternate;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #fff; }
+      to { text-shadow: 0 0 20px yellow, 0 0 30px orange; }
+    }
+
+    .typing {
+      font-size: 1.2rem;
+      white-space: pre-line;
+      border-right: 2px solid white;
+      display: inline-block;
+      overflow: hidden;
+    }
+
+    button {
+      margin: 10px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 20px;
+      background: white;
+      color: #e52e71;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+      background: yellow;
+      color: black;
+    }
+
+    .message {
+      margin-top: 20px;
+      font-size: 1.1rem;
+      opacity: 0;
+      transition: opacity 1s;
+    }
+
+    footer {
+      margin-top: 30px;
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: yellow;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🎉 Happy Birthday Emmanuel 🎉</h1>
+    <p class="typing" id="typingText"></p>
+
+    <div>
+      <button onclick="showMessage('design')">🎨 About Your Designs</button>
+      <button onclick="showMessage('coding')">💻 About Coding</button>
+      <button onclick="showMessage('friendship')">🤝 From Me to You</button>
+    </div>
+
+    <p class="message" id="message"></p>
+
+    <footer>🌟 Keep Shining, Emmanuel 🌟</footer>
+  </div>
+
+  <script>
+    // Typing text animation
+    const text = `Dear Emmanuel,
+
+You’re not just a great graphics designer 🎨 
+but also someone bold enough to learn coding 💻. 
+Remember, every big developer started with "Hello World".  
+
+Don’t give up, your journey is just beginning 🚀.`;
+    
+    let i = 0;
+    function typeWriter() {
+      if (i < text.length) {
+        document.getElementById("typingText").textContent += text.charAt(i);
+        i++;
+        setTimeout(typeWriter, 50);
+      }
+    }
+    typeWriter();
+
+    // Show extra messages when buttons are clicked
+    function showMessage(type) {
+      const msg = document.getElementById("message");
+      let content = "";
+
+      if (type === "design") {
+        content = "Your creativity in design is unique, Emmanuel. 🎨 One day, your works will inspire millions!";
+      } else if (type === "coding") {
+        content = "Coding may look tough now, but believe me, you’re destined to be a great developer 💻🔥.";
+      } else if (type === "friendship") {
+        content = "I’m really glad to know you 🤝. You deserve happiness, success, and all the good things life has to offer 🌍.";
+      }
+
+      msg.textContent = content;
+      msg.style.opacity = 1;
+    }
+  </script>
+</body>
+</html>
